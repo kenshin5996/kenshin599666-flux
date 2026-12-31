@@ -1716,98 +1716,6 @@ function KenshinAssistant() {
   );
 }
 
-function NewYearCountdown() {
-  // Valeur identique côté serveur et au premier rendu navigateur : évite l'hydratation divergente.
-  const [now, setNow] = useState<Date | null>(null);
-
-  useEffect(() => {
-    setNow(new Date());
-    const timer = window.setInterval(() => setNow(new Date()), 1000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  // Avant le montage côté navigateur, on affiche un état neutre identique au HTML serveur.
-  if (now === null) {
-    return (
-      <section className="newYearPanel" aria-label="Compte à rebours du Nouvel An">
-        <div className="newYearEyebrow">✨ RENDEZ-VOUS À MINUIT ✨</div>
-        <h2>Le compte à rebours de la nouvelle année</h2>
-        <p>Une nouvelle page, de nouveaux rêves et de nouvelles aventures nous attendent.</p>
-        <div className="newYearDigits" aria-live="off">
-          {["JOURS", "HEURES", "MINUTES", "SECONDES"].map((label) => (
-            <div className="newYearDigit" key={label}>
-              <strong>--</strong>
-              <span>{label}</span>
-            </div>
-          ))}
-        </div>
-        <div className="newYearDate">Prochain rendez-vous : 1er janvier à 00:00</div>
-      </section>
-    );
-  }
-
-  const midnightThisYear = new Date(now.getFullYear(), 0, 1, 0, 0, 0, 0);
-  const justCelebrated = now.getTime() >= midnightThisYear.getTime() &&
-    now.getTime() < midnightThisYear.getTime() + 45_000;
-  const target = justCelebrated
-    ? midnightThisYear
-    : new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
-  const remaining = Math.max(0, target.getTime() - now.getTime());
-  const totalSeconds = Math.floor(remaining / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  const celebrate = justCelebrated;
-  const pad = (value: number) => String(value).padStart(2, "0");
-
-  return (
-    <>
-      <section className="newYearPanel" aria-label="Compte à rebours du Nouvel An">
-        <div className="newYearEyebrow">✨ RENDEZ-VOUS À MINUIT ✨</div>
-        <h2>Le compte à rebours de la nouvelle année</h2>
-        <p>Une nouvelle page, de nouveaux rêves et de nouvelles aventures nous attendent.</p>
-        <div className="newYearDigits" aria-live="off">
-          {[ [days, "JOURS"], [hours, "HEURES"], [minutes, "MINUTES"], [seconds, "SECONDES"] ].map(([value, label]) => (
-            <div className="newYearDigit" key={String(label)}>
-              <strong>{pad(Number(value))}</strong>
-              <span>{label}</span>
-            </div>
-          ))}
-        </div>
-        <div className="newYearDate">Prochain rendez-vous : 1er janvier à 00:00</div>
-      </section>
-
-      {celebrate && (
-        <div className="newYearCelebration" role="dialog" aria-modal="true" aria-label="Bonne année">
-          <div className="fireworksLayer" aria-hidden="true">
-            {Array.from({ length: 18 }, (_, i) => (
-              <span className={`fireworkBurst fireworkBurst${i % 6}`} key={i} style={{ left: `${5 + ((i * 37) % 90)}%`, top: `${8 + ((i * 23) % 65)}%`, animationDelay: `${(i % 7) * 0.18}s` }} />
-            ))}
-          </div>
-          <div className="newYearMessage">
-            <div className="newYearEyebrow">🎆 MINUIT A SONNÉ 🎆</div>
-            <h2>BONNE ANNÉE !</h2>
-            <p className="newYearPoem">
-              Que cette année ouvre mille chemins,
-              <br />Et pose de belles étoiles au creux de nos mains.
-              <br />Que les peines deviennent courage,
-              <br />Que chaque espoir écrive une nouvelle page.
-              <br />Des rires, des projets et des amitiés,
-              <br />Des rêves assez grands pour être réalisés.
-              <br />À vous qui faites vivre cette aventure,
-              <br />Merci pour votre présence, votre force et votre lumière.
-              <br />Que douze mois de bonheur vous tendent les bras :
-              <br /><strong>Bonne année à toutes et à tous, et que la magie soit avec vous !</strong>
-            </p>
-            <div className="newYearSignature">— KENSHIN5996 —</div>
-          </div>
-        </div>
-      )}
-    </>
-  );
-}
-
 export default function Page() {
   const featured = episodes[0];
 
@@ -2013,7 +1921,6 @@ export default function Page() {
         </a>
       </header>
 
-      <NewYearCountdown />
 
       <section className="hero" id="top">
         <div className="heroMedia">

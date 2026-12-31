@@ -1,0 +1,23 @@
+KENSHIN5996 — VERSION CORRIGÉE
+
+Cette archive contient les fichiers source disponibles dans les pièces jointes, avec le compte à rebours du Nouvel An et la correction des dates de sponsors.
+
+INSTALLATION
+1. Sauvegarde ton projet actuel.
+2. Remplace app/page.tsx par page.tsx.
+3. Remplace app/globals.css par globals.css (ou fusionne les règles si tu as des personnalisations récentes).
+4. Garde layout.tsx dans app/layout.tsx.
+5. KenshinAssistant.tsx est fourni comme fichier source séparé ; garde son emplacement d’origine si ton projet l’importe.
+6. Redéploie sur Vercel.
+
+SPONSORS
+- La section Sponsors reste visible même quand une campagne est terminée.
+- Le statut est recalculé toutes les 15 secondes.
+- Les liens de sponsor et de soutien sont masqués quand la campagne n’est pas active.
+- Une date de fin au format AAAA-MM-JJ reste valable jusqu’à la fin de cette journée locale.
+
+NOUVEL AN
+- Le compte à rebours vise le prochain 1er janvier à minuit, selon l’heure locale du visiteur.
+- Pendant les 45 premières secondes après minuit, un écran de célébration affiche des feux d’artifice et un poème de bonne année.
+
+Note : cette archive reprend les fichiers fournis dans la conversation ; elle ne contient pas les autres dossiers/assets du dépôt qui n’ont pas été joints.
